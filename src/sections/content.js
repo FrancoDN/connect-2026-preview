@@ -27,7 +27,6 @@ export function initAgenda() {
       <span class="agenda__num">${String(p.orden).padStart(2, '0')}</span>
       <span class="agenda__dot" style="background:${p.chip}"></span>
       <span class="agenda__title">${p.titulo}</span>
-      <span class="agenda__mod">Modera: ${p.moderador}</span>
     </li>`
     )
     .join('')
