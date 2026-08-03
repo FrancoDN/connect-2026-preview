@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -21,14 +21,22 @@
     <main id="app">
       <section class="hero" id="hero">
         <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
-        <div class="hero__content">
-          <div class="hero__logo" id="hero-logo"></div>
+        <div class="hero__vignette" aria-hidden="true"></div>
+
+        <h1 class="hero__lockup">
+          <span class="lockup__brand">billboard<sup>AR</sup></span>
+          <span class="lockup__name">CONNECT</span>
+          <span class="lockup__sub">Summit Buenos Aires</span>
+        </h1>
+
+        <div class="hero__bottom">
           <p class="hero__meta">24 de septiembre · Usina del Arte · Buenos Aires</p>
           <div class="hero__cta">
             <a class="btn btn--primary" href="#lineup">Ver line-up</a>
             <a class="btn btn--ghost" href="#marcas">Quiero ser sponsor</a>
           </div>
         </div>
+
         <div class="hero__scroll" aria-hidden="true">scroll</div>
       </section>
     </main>

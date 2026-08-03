@@ -22,6 +22,7 @@
 
   /* Type */
   --font-display: "Archivo Black", system-ui, sans-serif;
+  --font-lockup: "Anton", "Archivo Black", system-ui, sans-serif;
   --font-mono: "Space Mono", ui-monospace, "Courier New", monospace;
 
   /* Layout */

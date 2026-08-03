@@ -51,8 +51,6 @@ a { color: inherit; text-decoration: none; }
 .hero {
   position: relative;
   min-height: 100svh;
-  display: grid;
-  place-items: center;
   overflow: hidden;
 }
 .hero__canvas {
@@ -62,13 +60,68 @@ a { color: inherit; text-decoration: none; }
   height: 100%;
   z-index: 1;
 }
-.hero__content {
-  position: relative;
+.hero__vignette {
+  position: absolute;
+  inset: 0;
   z-index: 2;
-  text-align: center;
-  padding: var(--space);
+  pointer-events: none;
+  background: radial-gradient(ellipse 90% 75% at 50% 46%, transparent 42%, rgba(3, 3, 6, 0.62) 100%);
 }
-.hero__logo { width: min(560px, 82vw); margin: 0 auto 2rem; }
+
+/* Wordmark lockup — DOM text centered inside the 3D hexagon */
+.hero__lockup {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  padding-bottom: 4vh; /* hexagon center sits slightly above true center */
+}
+.lockup__brand {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.9vh, 1.65rem);
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.lockup__brand sup {
+  font-size: 0.42em;
+  letter-spacing: 0.08em;
+  margin-left: 0.12em;
+}
+.lockup__name {
+  font-family: var(--font-lockup);
+  font-size: clamp(2.9rem, 10.5vh, 6.8rem);
+  line-height: 0.98;
+  letter-spacing: 0.055em;
+  margin-left: 0.055em; /* optically recenter the tracking */
+  color: #fff;
+  margin-top: 0.6vh;
+}
+.lockup__sub {
+  font-family: var(--font-mono);
+  font-size: clamp(0.58rem, 1.5vh, 0.86rem);
+  letter-spacing: 0.52em;
+  margin-left: 0.52em;
+  text-transform: uppercase;
+  color: #b9bcc6;
+  margin-top: 1.4vh;
+}
+
+/* Bottom block: date · venue + CTAs */
+.hero__bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8.5vh;
+  z-index: 3;
+  text-align: center;
+  padding: 0 var(--space);
+}
 .hero__meta {
   font-family: var(--font-mono);
   letter-spacing: 0.12em;
@@ -80,7 +133,7 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   gap: 1rem;
   justify-content: center;
-  margin-top: 2.25rem;
+  margin-top: 1.4rem;
   flex-wrap: wrap;
 }
 .btn {
