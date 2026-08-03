@@ -6,40 +6,243 @@
     <title>Billboard Connect 2026 · Summit Buenos Aires</title>
     <meta
       name="description"
-      content="Billboard Connect 2026 — el nuevo punto de encuentro de la industria musical latinoamericana. 24 de septiembre · Usina del Arte · Buenos Aires."
+      content="Billboard Connect 2026 — el punto de encuentro de la industria musical latinoamericana. 24 de septiembre · Buenos Aires. Speakers, paneles, networking y oportunidades para marcas."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
 
+    <!-- ============================== NAV -->
+    <header class="nav" id="nav">
+      <a class="nav__brand" href="#hero" aria-label="Billboard Connect">
+        <svg class="nav__hex" viewBox="0 0 40 44" aria-hidden="true">
+          <defs>
+            <linearGradient id="nghex" x1="0" y1="0" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#B537F2" />
+              <stop offset="1" stop-color="#22B4E8" />
+            </linearGradient>
+          </defs>
+          <path d="M20 2 L37 12 L37 32 L20 42 L3 32 L3 12 Z" fill="none" stroke="url(#nghex)" stroke-width="2.4" stroke-linejoin="round" />
+          <circle cx="20" cy="42" r="2.4" fill="#22B4E8" />
+        </svg>
+        <span class="nav__word">billboard <b>CONNECT</b></span>
+      </a>
+      <nav class="nav__links" aria-label="Secciones">
+        <a href="#speakers">Speakers</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#edicion2025">2025</a>
+        <a href="#participa">Participá</a>
+        <a href="#marcas">Marcas</a>
+      </nav>
+      <a class="btn btn--primary btn--sm nav__cta" href="#participa">Quiero participar</a>
+    </header>
+
     <main id="app">
+      <!-- ============================== HERO -->
       <section class="hero" id="hero">
         <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
-        <div class="hero__vignette" aria-hidden="true"></div>
+        <div class="hero__shade" aria-hidden="true"></div>
 
-        <h1 class="hero__lockup">
-          <span class="lockup__brand">billboard<sup>AR</sup></span>
-          <span class="lockup__name">CONNECT</span>
-          <span class="lockup__sub">Summit Buenos Aires</span>
-        </h1>
+        <div class="hero__content">
+          <p class="eyebrow reveal-hero">Billboard Connect · Summit Buenos Aires</p>
+          <h1 class="hero__title reveal-hero">
+            El punto de encuentro de la<br />
+            <span class="grad-text">industria musical</span> latinoamericana
+          </h1>
+          <p class="hero__meta reveal-hero" id="hero-meta">24 de septiembre 2026 · Buenos Aires</p>
 
-        <div class="hero__bottom">
-          <p class="hero__meta">24 de septiembre · Usina del Arte · Buenos Aires</p>
-          <div class="hero__cta">
-            <a class="btn btn--primary" href="#lineup">Ver line-up</a>
+          <div class="countdown reveal-hero" id="countdown" aria-label="Cuenta regresiva al evento">
+            <div class="countdown__cell"><b id="cd-d">--</b><span>días</span></div>
+            <div class="countdown__cell"><b id="cd-h">--</b><span>hs</span></div>
+            <div class="countdown__cell"><b id="cd-m">--</b><span>min</span></div>
+            <div class="countdown__cell"><b id="cd-s">--</b><span>seg</span></div>
+          </div>
+
+          <div class="hero__cta reveal-hero">
+            <a class="btn btn--primary" href="#speakers">Ver speakers</a>
             <a class="btn btn--ghost" href="#marcas">Quiero ser sponsor</a>
           </div>
         </div>
-
         <div class="hero__scroll" aria-hidden="true">scroll</div>
       </section>
+
+      <!-- ============================== QUÉ ES -->
+      <section class="about section" id="about">
+        <div class="wrap">
+          <p class="eyebrow reveal">El encuentro</p>
+          <h2 class="h2 reveal">¿Qué es <span class="grad-text">Billboard Connect</span>?</h2>
+          <p class="lead reveal">
+            El encuentro profesional de Billboard Argentina que reúne a referentes de la industria musical,
+            marcas, plataformas, artistas y ejecutivos para compartir conocimiento, generar vínculos
+            estratégicos y desarrollar nuevas oportunidades de negocio.
+          </p>
+          <div class="indicators reveal" id="indicators"></div>
+        </div>
+      </section>
+
+      <!-- ============================== SPEAKERS -->
+      <section class="speakers section" id="speakers">
+        <div class="wrap">
+          <p class="eyebrow reveal">Speakers 2026</p>
+          <h2 class="h2 reveal">Los protagonistas se anuncian <span class="grad-text">semana a semana</span></h2>
+          <div class="speakers__progress reveal">
+            <div class="progressbar"><i id="progress-fill"></i></div>
+            <p class="progress-label" id="progress-label">— de — paneles anunciados</p>
+          </div>
+          <div class="panels" id="panels-root"><!-- render JS --></div>
+
+          <form class="subscribe reveal" id="subscribe-form" novalidate>
+            <p class="subscribe__title">Enterate primero de cada anuncio</p>
+            <div class="subscribe__row">
+              <input type="email" name="email" id="subscribe-email" placeholder="tu@email.com" required />
+              <button class="btn btn--primary btn--sm" type="submit">Avisame</button>
+            </div>
+            <p class="form-msg" id="subscribe-msg" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============================== AGENDA -->
+      <section class="agenda section" id="agenda">
+        <div class="wrap">
+          <p class="eyebrow reveal">Agenda</p>
+          <h2 class="h2 reveal">Nueve paneles, un día de industria</h2>
+          <ol class="agenda__list" id="agenda-root"><!-- render JS --></ol>
+          <p class="note reveal">Horarios y agenda completa: próximamente.</p>
+        </div>
+      </section>
+
+      <!-- ============================== 2025 -->
+      <section class="edition section" id="edicion2025">
+        <div class="wrap">
+          <p class="eyebrow reveal">Edición anterior</p>
+          <h2 class="h2 reveal">Así fue <span class="grad-text">Connect 2025</span></h2>
+          <div class="stats reveal" id="stats-2025">
+            <div class="stat"><b data-count="300" data-prefix="+">0</b><span>Asistentes</span></div>
+            <div class="stat"><b>9</b><span>Paneles y workshops</span></div>
+            <div class="stat"><b>1ª</b><span>Edición</span></div>
+            <div class="stat"><b>Pitch</b><span>con A&amp;R en vivo</span></div>
+          </div>
+        </div>
+        <div class="gallery" id="gallery">
+          <canvas class="gallery__canvas" id="gallery-canvas" aria-hidden="true"></canvas>
+          <div class="gallery__fallback" id="gallery-fallback" aria-label="Fotos de Billboard Connect 2025"></div>
+        </div>
+      </section>
+
+      <!-- ============================== PARTICIPÁ -->
+      <section class="join section" id="participa">
+        <div class="wrap">
+          <p class="eyebrow reveal">Participá</p>
+          <h2 class="h2 reveal">¿Querés estar en Connect?</h2>
+          <div class="join__grid">
+            <article class="card reveal">
+              <h3>Industria</h3>
+              <p>Sellos, managers, agencias, plataformas y profesionales del negocio musical.</p>
+              <button class="btn btn--ghost btn--sm" data-segment="Industria">Quiero participar</button>
+            </article>
+            <article class="card reveal">
+              <h3>Estudiantes</h3>
+              <p>Formate escuchando a los que hacen la industria todos los días.</p>
+              <button class="btn btn--ghost btn--sm" data-segment="Estudiante">Quiero participar</button>
+            </article>
+            <article class="card reveal">
+              <h3>Músicos</h3>
+              <p>Artistas y productores que buscan profesionalizar su carrera.</p>
+              <button class="btn btn--ghost btn--sm" data-segment="Músico">Quiero participar</button>
+            </article>
+          </div>
+
+          <form class="form reveal" id="join-form" novalidate>
+            <div class="form__row">
+              <label>Nombre<input type="text" name="nombre" required /></label>
+              <label>Email<input type="email" name="email" required /></label>
+            </div>
+            <div class="form__row">
+              <label>Soy
+                <select name="segmento" id="join-segment">
+                  <option>Industria</option>
+                  <option>Estudiante</option>
+                  <option>Músico</option>
+                  <option>Otro</option>
+                </select>
+              </label>
+              <label>Empresa / Proyecto<input type="text" name="empresa" /></label>
+            </div>
+            <button class="btn btn--primary" type="submit">Enviar</button>
+            <p class="form-msg" id="join-msg" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============================== MARCAS -->
+      <section class="brands section" id="marcas">
+        <div class="wrap">
+          <p class="eyebrow reveal">Marcas &amp; Sponsors</p>
+          <h2 class="h2 reveal">Convertí a tu marca en protagonista</h2>
+          <p class="lead reveal">
+            Espacios de integración para marcas que buscan visibilidad, experiencias y relacionamiento
+            con los principales referentes de la industria musical.
+          </p>
+
+          <div class="pillars">
+            <article class="card reveal"><h3>Presencia</h3><p>Branding, pantallas, comunicación en web y redes.</p></article>
+            <article class="card reveal"><h3>Experiencias</h3><p>Stands, sampling, activaciones y workshops.</p></article>
+            <article class="card reveal"><h3>Relacionamiento</h3><p>Networking, paneles, rondas de negocios y After Connect.</p></article>
+            <article class="card card--amp reveal"><h3>Amplificación</h3><p>Contenido en billboard.ar y @billboardar, aftermovie, prensa e influencers presentes.</p></article>
+          </div>
+
+          <div class="metrics reveal" id="metrics">
+            <p class="metrics__handle">billboard <b>@billboardar</b> ✔</p>
+            <div class="metrics__row" id="metrics-row"></div>
+          </div>
+
+          <form class="form reveal" id="brand-form" novalidate>
+            <p class="form__title">Armá tu propuesta con un ejecutivo</p>
+            <div class="form__row">
+              <label>Nombre<input type="text" name="nombre" required /></label>
+              <label>Empresa<input type="text" name="empresa" required /></label>
+            </div>
+            <div class="form__row">
+              <label>Email<input type="email" name="email" required /></label>
+              <label>Ejecutivo/a
+                <select name="ejecutivo" id="brand-exec"></select>
+              </label>
+            </div>
+            <label class="form__full">Mensaje<textarea name="mensaje" rows="3" placeholder="Contanos qué tenés en mente"></textarea></label>
+            <button class="btn btn--primary" type="submit">Solicitar propuesta comercial</button>
+            <p class="form-msg" id="brand-msg" role="status"></p>
+          </form>
+        </div>
+      </section>
     </main>
+
+    <!-- ============================== FOOTER -->
+    <footer class="footer">
+      <div class="wrap footer__grid">
+        <div>
+          <p class="nav__word">billboard <b>CONNECT</b></p>
+          <p class="footer__sub">Summit Buenos Aires · 24 de septiembre 2026</p>
+        </div>
+        <div class="footer__links">
+          <a href="#speakers">Speakers</a>
+          <a href="#agenda">Agenda</a>
+          <a href="#participa">Participá</a>
+          <a href="#marcas">Marcas</a>
+        </div>
+        <div class="footer__contact">
+          <a href="mailto:brandpartnerships@billboard.ar">brandpartnerships@billboard.ar</a>
+          <a href="https://www.instagram.com/billboardar/" target="_blank" rel="noopener">@billboardar</a>
+        </div>
+      </div>
+      <p class="footer__legal">© 2026 Billboard Argentina. Todos los derechos reservados.</p>
+    </footer>
 
     <script type="module" src="/src/main.js"></script>
   </body>

@@ -1,0 +1,214 @@
+{
+  "panels": [
+    {
+      "id": "artista-productor",
+      "orden": 1,
+      "titulo": "Artista & Productor: la semilla de la canción",
+      "chip": "#22B4E8",
+      "moderador": "Gabriel Sotelo",
+      "revealDate": "2026-08-03",
+      "speakers": [
+        {
+          "nombre": "Luana Figueredo",
+          "cargo": "Cantante, compositora y multiinstrumentista",
+          "empresa": "Telonera del Disciplina Tour de Lali",
+          "foto": "luana-figueredo"
+        },
+        {
+          "nombre": "Estani",
+          "cargo": "Cantante, compositor y productor",
+          "empresa": "Colaboraciones con Duki, María Becerra y Bizarrap",
+          "foto": "estani"
+        }
+      ]
+    },
+    {
+      "id": "marketing-booking",
+      "orden": 2,
+      "titulo": "Marketing en la Música, Booking y Producción de Eventos",
+      "chip": "#7A5CF0",
+      "moderador": "Gonzalo Luzza",
+      "revealDate": "2026-08-12",
+      "speakers": [
+        {
+          "nombre": "Paz Selvatici",
+          "cargo": "Booking Manager",
+          "empresa": "DF Entertainment · Live Nation Argentina",
+          "foto": null
+        },
+        {
+          "nombre": "Federico Arancibia",
+          "cargo": "Director de Contenido · Advisor",
+          "empresa": "Billboard AR",
+          "foto": null
+        }
+      ]
+    },
+    {
+      "id": "derechos",
+      "orden": 3,
+      "titulo": "Derechos de Autor & Gestión de Derechos",
+      "chip": "#C13FE0",
+      "moderador": "Tomás Frontanilla",
+      "revealDate": "2026-08-19",
+      "speakers": [
+        {
+          "nombre": "Javier Delupí",
+          "cargo": "Director Ejecutivo",
+          "empresa": "CAPIF",
+          "foto": null
+        },
+        {
+          "nombre": "Graciela Contrera",
+          "cargo": "Fundadora",
+          "empresa": "GraceMusic",
+          "foto": "graciela-contrera"
+        },
+        {
+          "nombre": "Ezequiel Canle Santamaría",
+          "cargo": "Abogado · Propiedad Intelectual",
+          "empresa": "A&E Law Bureau",
+          "foto": "ezequiel-canle"
+        }
+      ]
+    },
+    {
+      "id": "videoclips",
+      "orden": 4,
+      "titulo": "Videoclips & Dirección Creativa Audiovisual",
+      "chip": "#1FB6A6",
+      "moderador": "Ezequiel Ruiz",
+      "revealDate": "2026-08-26",
+      "speakers": [
+        {
+          "nombre": "Agustín Alberdi",
+          "cargo": "Director · Latin Grammy",
+          "empresa": "Landia · The Movement",
+          "foto": "agustin-alberdi"
+        },
+        {
+          "nombre": "Juan Manuel Cuervo",
+          "cargo": "Productor Ejecutivo",
+          "empresa": "The Movement",
+          "foto": "juan-manuel-cuervo"
+        },
+        {
+          "nombre": "Eric Dawidson",
+          "cargo": "Director",
+          "empresa": "BAMV Films",
+          "foto": "eric-dawidson"
+        },
+        {
+          "nombre": "Juan Montes",
+          "cargo": "Director",
+          "empresa": "BAMV Films",
+          "foto": "juan-montes"
+        }
+      ]
+    },
+    {
+      "id": "distribucion",
+      "orden": 5,
+      "titulo": "Distribución Digital",
+      "chip": "#2E9BD6",
+      "moderador": "Antonella Lopreato",
+      "revealDate": "2026-09-02",
+      "speakers": [
+        {
+          "nombre": "Javier Fainzaig",
+          "cargo": "Presidente & CEO",
+          "empresa": "FaroLatino",
+          "foto": null
+        },
+        {
+          "nombre": "Franco Agurto",
+          "cargo": "Director · A&R",
+          "empresa": "FaroLatino Music · OVXL",
+          "foto": null
+        }
+      ]
+    },
+    {
+      "id": "artistas-repertorio",
+      "orden": 6,
+      "titulo": "Artistas & Repertorio",
+      "chip": "#22B4E8",
+      "moderador": "Ezequiel Ruiz",
+      "revealDate": "2026-09-09",
+      "speakers": [
+        {
+          "nombre": "Camila Romasanta “Roma”",
+          "cargo": "A&R · Desarrollo artístico",
+          "empresa": "Warner Music Cono Sur",
+          "foto": null
+        }
+      ]
+    },
+    {
+      "id": "produccion-mix-master",
+      "orden": 7,
+      "titulo": "Producción, Mix & Master: profesionalizando la canción",
+      "chip": "#7A5CF0",
+      "moderador": "Federico Arancibia",
+      "revealDate": "2026-09-16",
+      "speakers": [
+        {
+          "nombre": "Estanislao López",
+          "cargo": "Productor e ingeniero de sonido",
+          "empresa": "Catupecu Machu · DIIV · Devendra Banhart",
+          "foto": null
+        },
+        {
+          "nombre": "Santiago Mealla",
+          "cargo": "Ingeniero de mezcla · +700 canciones",
+          "empresa": "Pyura",
+          "foto": null
+        },
+        {
+          "nombre": "Paulina Chiarantano",
+          "cargo": "Productora musical · Docente",
+          "empresa": "Red Multisonora · “Audio Sapiens”",
+          "foto": null
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "orden": 8,
+      "titulo": "Management Artístico",
+      "chip": "#C13FE0",
+      "moderador": "Gabriel Sotelo",
+      "revealDate": "2026-09-21",
+      "speakers": [
+        {
+          "nombre": "Juan Manuel Fornasari",
+          "cargo": "Manager, productor y empresario · +30 años",
+          "empresa": "Productora 360",
+          "foto": null
+        }
+      ]
+    },
+    {
+      "id": "audiencia-digital",
+      "orden": 9,
+      "titulo": "¿Cómo conectar con la Audiencia Digital?",
+      "chip": "#1FB6A6",
+      "moderador": "Tomás Frontanilla",
+      "revealDate": "2026-09-23",
+      "speakers": [
+        {
+          "nombre": "Melisa Lipnizky",
+          "cargo": "MKT Lead South Cone",
+          "empresa": "Ranked Music",
+          "foto": null
+        },
+        {
+          "nombre": "Lucía Dubié",
+          "cargo": "Periodista musical · Co-founder",
+          "empresa": "Envica",
+          "foto": null
+        }
+      ]
+    }
+  ]
+}
