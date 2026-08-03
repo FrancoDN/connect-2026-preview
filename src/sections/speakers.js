@@ -71,7 +71,6 @@ export function initSpeakers() {
       <div class="panel-block__head">
         <span class="chip" style="background:${p.chip}">Panel ${String(p.orden).padStart(2, '0')}</span>
         <h3 class="panel-block__title">${p.titulo}</h3>
-        <p class="panel-block__mod">Modera: ${p.moderador}</p>
       </div>
       <div class="speaker-grid">${p.speakers.map(speakerCard).join('')}</div>
     </article>`

@@ -62,8 +62,18 @@ export class PhotoSphere {
         tex.colorSpace = THREE.SRGBColorSpace
         tex.anisotropy = this.renderer.capabilities.getMaxAnisotropy()
         const aspect = tex.image.width / tex.image.height
+        // curved patch: project plane vertices onto the sphere surface so
+        // each photo wraps the globe instead of floating flat on it
+        const geo = new THREE.PlaneGeometry(H * aspect, H, 12, 9)
+        const pos = geo.attributes.position
+        for (let vi = 0; vi < pos.count; vi++) {
+          const x = pos.getX(vi)
+          const yv = pos.getY(vi)
+          const k = this.R / Math.sqrt(x * x + yv * yv + this.R * this.R)
+          pos.setXYZ(vi, x * k, yv * k, this.R * k - this.R)
+        }
         const mesh = new THREE.Mesh(
-          new THREE.PlaneGeometry(H * aspect, H),
+          geo,
           new THREE.MeshBasicMaterial({
             map: tex,
             side: THREE.DoubleSide,

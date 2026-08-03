@@ -1,20 +1,7 @@
 import * as THREE from 'three'
 
-const COL = {
-  magenta: new THREE.Color('#B537F2'),
-  violet: new THREE.Color('#6E5BF2'),
-  cyan: new THREE.Color('#22B4E8'),
-}
-
-function gradientAt(t) {
-  const c = new THREE.Color()
-  if (t < 0.5) c.lerpColors(COL.magenta, COL.violet, t * 2)
-  else c.lerpColors(COL.violet, COL.cyan, (t - 0.5) * 2)
-  return c
-}
-
 // Corporate hero: 2025 auditorium photo with slow Ken Burns + mouse depth
-// parallax, and a thin brand hexagon floating as a 3D accent. No bloom.
+// parallax. The official Connect lockup lives in the DOM on top. No bloom.
 export class HeroScene {
   constructor(canvas) {
     this.canvas = canvas
@@ -48,12 +35,6 @@ export class HeroScene {
       this._fitCover()
     })
 
-    // --- thin brand hexagon accent (hidden on mobile)
-    this.hex = this._buildHexagon(1.45, 0.022)
-    this.hex.position.set(2.7, 0.15, 2.0)
-    this.hex.visible = !this.isMobile
-    this.scene.add(this.hex)
-
     this._onResize = this._resize.bind(this)
     this._onMove = (e) => {
       this.mouse.x = (e.clientX / window.innerWidth) * 2 - 1
@@ -69,40 +50,6 @@ export class HeroScene {
     this._running = true
     this._tick = this._animate.bind(this)
     requestAnimationFrame(this._tick)
-  }
-
-  _buildHexagon(R, tube) {
-    const group = new THREE.Group()
-    const verts = []
-    for (let i = 0; i < 6; i++) {
-      const a = Math.PI / 2 + (i * Math.PI) / 3
-      verts.push(new THREE.Vector3(Math.cos(a) * R, Math.sin(a) * R, 0))
-    }
-    const up = new THREE.Vector3(0, 1, 0)
-    for (let i = 0; i < 6; i++) {
-      const a = verts[i]
-      const b = verts[(i + 1) % 6]
-      const dir = b.clone().sub(a)
-      const len = dir.length()
-      const mid = a.clone().add(b).multiplyScalar(0.5)
-      const t = (mid.x / R + 1) / 2
-      const geo = new THREE.CylinderGeometry(tube, tube, len, 10, 1)
-      geo.translate(0, len / 2, 0)
-      const mesh = new THREE.Mesh(
-        geo,
-        new THREE.MeshBasicMaterial({ color: gradientAt(t), transparent: true, opacity: 0.75 })
-      )
-      mesh.position.copy(a)
-      mesh.quaternion.setFromUnitVectors(up, dir.clone().normalize())
-      group.add(mesh)
-    }
-    const dot = new THREE.Mesh(
-      new THREE.SphereGeometry(tube * 3.4, 14, 14),
-      new THREE.MeshBasicMaterial({ color: COL.cyan, transparent: true, opacity: 0.9 })
-    )
-    dot.position.copy(verts[3])
-    group.add(dot)
-    return group
   }
 
   _fitCover() {
@@ -140,18 +87,11 @@ export class HeroScene {
       this.photo.scale.set(this.baseScale.x * k, this.baseScale.y * k, 1)
     }
 
-    // depth parallax: photo drifts opposite the cursor, hexagon with it (closer = more)
+    // depth parallax: photo drifts opposite the cursor
     const px = -this.mouse.x * 0.16
     const py = this.mouse.y * 0.1
     this.photo.position.x += (px - this.photo.position.x) * 0.04
     this.photo.position.y += (py - this.photo.position.y) * 0.04
-    if (this.hex.visible) {
-      const hx = 2.7 + this.mouse.x * 0.22
-      const hy = 0.15 - this.mouse.y * 0.14 + (this.reduce ? 0 : Math.sin(t * 0.5) * 0.05)
-      this.hex.position.x += (hx - this.hex.position.x) * 0.05
-      this.hex.position.y += (hy - this.hex.position.y) * 0.05
-      if (!this.reduce) this.hex.rotation.y = t * 0.22
-    }
 
     this.renderer.render(this.scene, this.camera)
     requestAnimationFrame(this._tick)
