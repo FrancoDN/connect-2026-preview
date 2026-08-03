@@ -1,7 +1,10 @@
 import './styles/tokens.css'
 import './styles/base.css'
 
+import { Cache } from 'three'
 import { initScroll, initReveals } from './lib/scroll.js'
+
+Cache.enabled = true // reuse texture fetches across scenes (threejs-loaders)
 import { initHero } from './sections/hero.js'
 import { initSpeakers } from './sections/speakers.js'
 import { initAbout, initAgenda, initBrands, initJoin, initStats } from './sections/content.js'
