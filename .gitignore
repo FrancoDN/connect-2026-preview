@@ -1,0 +1,14 @@
+# Raw source assets (huge; not for deploy/git)
+reference/
+experiments/*/node_modules/
+*.zip
+
+# Dependencies / build
+node_modules/
+dist/
+.cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
