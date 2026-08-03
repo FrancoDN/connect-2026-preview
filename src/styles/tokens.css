@@ -1,0 +1,30 @@
+:root {
+  /* Surfaces (never pure black) */
+  --bg-deep: #08080d;
+  --bg-base: #050506;
+  --bg-elev: #0d0d14;
+
+  /* Text */
+  --fg: #ededf2;
+  --fg-muted: #8a8f9a;
+
+  /* Signature gradient: magenta -> violet -> cyan */
+  --grad-a: #b537f2;
+  --grad-b: #6e5bf2;
+  --grad-c: #22b4e8;
+  --gradient: linear-gradient(100deg, var(--grad-a), var(--grad-b) 45%, var(--grad-c));
+
+  --border: rgba(255, 255, 255, 0.08);
+  --grain-opacity: 0.14;
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Type */
+  --font-display: "Archivo Black", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "Courier New", monospace;
+
+  /* Layout */
+  --maxw: 1200px;
+  --space: clamp(1rem, 2.5vw, 2.25rem);
+}
