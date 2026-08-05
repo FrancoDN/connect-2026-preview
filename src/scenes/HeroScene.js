@@ -64,12 +64,16 @@ export class HeroScene {
       w = h * this.imgAspect
     }
     // margin so parallax/zoom never reveals edges
-    this.baseScale = { x: w * 1.16, y: h * 1.16 }
+    this.baseScale = { x: w * 1.2, y: h * 1.2 }
     this.photo.scale.set(this.baseScale.x, this.baseScale.y, 1)
-    // shift the photo right so the panelist on the left clears the headline
-    const spare = (this.baseScale.x - viewW) / 2
-    this.shiftX = Math.min(this.baseScale.x * 0.075, spare * 0.85)
+    // gentle framing bias: keep the speakers (right half of the photo) clear
+    // of the headline and their faces safe from the wide-screen top crop
+    const spareX = (this.baseScale.x - viewW) / 2
+    const spareY = (this.baseScale.y - viewH) / 2
+    this.shiftX = Math.min(this.baseScale.x * 0.065, spareX * 0.85)
+    this.shiftY = -spareY * 0.3
     this.photo.position.x = this.shiftX
+    this.photo.position.y = this.shiftY
   }
 
   _resize() {
@@ -93,7 +97,7 @@ export class HeroScene {
 
     // depth parallax: photo drifts opposite the cursor, around its base shift
     const px = (this.shiftX || 0) - this.mouse.x * 0.16
-    const py = this.mouse.y * 0.1
+    const py = (this.shiftY || 0) + this.mouse.y * 0.1
     this.photo.position.x += (px - this.photo.position.x) * 0.04
     this.photo.position.y += (py - this.photo.position.y) * 0.04
 
