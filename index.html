@@ -14,6 +14,24 @@
       href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
+    <meta name="color-scheme" content="dark" />
+    <!-- Critical shell: keeps the first paint dark & composed while the bundle loads -->
+    <style>
+      html { background: #050508; }
+      body {
+        margin: 0;
+        background: #050508;
+        color: #ededf2;
+        font-family: "Archivo", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      img, canvas { max-width: 100%; display: block; }
+      a { color: inherit; text-decoration: none; }
+      .hero { min-height: 100svh; }
+      /* content stays hidden until the real stylesheet applies (it overrides this) */
+      .nav, main, footer { opacity: 0; transition: opacity 0.25s ease; }
+    </style>
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>

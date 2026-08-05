@@ -18,6 +18,10 @@ img, canvas { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
 
+/* counterpart of the critical-CSS shell in index.html: once this stylesheet
+   is applied, the page fades in (never leaves content hidden) */
+.nav, main, footer { opacity: 1; }
+
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--space); }
 .section { padding: clamp(4rem, 9vh, 7rem) 0; position: relative; }
 

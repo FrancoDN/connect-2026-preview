@@ -64,8 +64,12 @@ export class HeroScene {
       w = h * this.imgAspect
     }
     // margin so parallax/zoom never reveals edges
-    this.baseScale = { x: w * 1.12, y: h * 1.12 }
+    this.baseScale = { x: w * 1.16, y: h * 1.16 }
     this.photo.scale.set(this.baseScale.x, this.baseScale.y, 1)
+    // shift the photo right so the panelist on the left clears the headline
+    const spare = (this.baseScale.x - viewW) / 2
+    this.shiftX = Math.min(this.baseScale.x * 0.075, spare * 0.85)
+    this.photo.position.x = this.shiftX
   }
 
   _resize() {
@@ -87,8 +91,8 @@ export class HeroScene {
       this.photo.scale.set(this.baseScale.x * k, this.baseScale.y * k, 1)
     }
 
-    // depth parallax: photo drifts opposite the cursor
-    const px = -this.mouse.x * 0.16
+    // depth parallax: photo drifts opposite the cursor, around its base shift
+    const px = (this.shiftX || 0) - this.mouse.x * 0.16
     const py = this.mouse.y * 0.1
     this.photo.position.x += (px - this.photo.position.x) * 0.04
     this.photo.position.y += (py - this.photo.position.y) * 0.04
