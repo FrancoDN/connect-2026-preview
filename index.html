@@ -49,7 +49,31 @@
         <a href="#marcas">Marcas</a>
       </nav>
       <a class="btn btn--primary btn--sm nav__cta" href="#participa">Quiero participar</a>
+
+      <button
+        class="nav__burger"
+        id="nav-burger"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="nav-panel"
+      >
+        <span></span><span></span><span></span>
+      </button>
     </header>
+
+    <!-- mobile menu -->
+    <div class="navmenu" id="nav-panel" hidden>
+      <nav class="navmenu__links" aria-label="Secciones">
+        <a href="#speakers">Speakers</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#edicion2025">2025</a>
+        <a href="#participa">Participá</a>
+        <a href="#marcas">Marcas</a>
+      </nav>
+      <a class="btn btn--primary navmenu__cta" href="#participa">Quiero participar</a>
+      <p class="navmenu__meta">24 de septiembre 2026 · Buenos Aires</p>
+    </div>
 
     <main id="app">
       <!-- ============================== HERO -->

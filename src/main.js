@@ -9,8 +9,10 @@ import { initHero } from './sections/hero.js'
 import { initSpeakers } from './sections/speakers.js'
 import { initAbout, initAgenda, initBrands, initJoin, initStats } from './sections/content.js'
 import { initGallery } from './sections/gallery.js'
+import { initMenu } from './lib/menu.js'
 
 initScroll()
+initMenu()
 const heroScene = initHero()
 initAbout()
 initSpeakers()
