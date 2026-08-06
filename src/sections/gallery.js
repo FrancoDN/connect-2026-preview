@@ -1,10 +1,11 @@
 import { PhotoSphere } from '../scenes/PhotoSphere.js'
 import { reduceMotion } from '../lib/scroll.js'
+import { asset } from '../lib/asset.js'
 
 const COUNT = 28
 const MOBILE_COUNT = 18
-const sphereUrl = (i) => `/assets/sphere/s${i + 1}.jpg`
-const largeUrl = (i) => `/assets/sphere/l${i + 1}.jpg`
+const sphereUrl = (i) => asset(`assets/sphere/s${i + 1}.jpg`)
+const largeUrl = (i) => asset(`assets/sphere/l${i + 1}.jpg`)
 
 // ---------------- lightbox (created once, on demand)
 let lightbox = null
@@ -38,7 +39,7 @@ export function initGallery() {
   const useFallback = () => {
     canvas.style.display = 'none'
     fallback.classList.add('active')
-    fallback.innerHTML = Array.from({ length: 8 }, (_, i) => `<img src="/assets/gallery/g${i + 1}.jpg" alt="Billboard Connect 2025" loading="lazy" />`).join('')
+    fallback.innerHTML = Array.from({ length: 8 }, (_, i) => `<img src="${asset(`assets/gallery/g${i + 1}.jpg`)}" alt="Billboard Connect 2025" loading="lazy" />`).join('')
   }
 
   if (reduceMotion) {

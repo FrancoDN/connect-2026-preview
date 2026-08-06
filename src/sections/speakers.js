@@ -1,5 +1,6 @@
 import data from '../data/panels.json'
 import { wireForm } from '../lib/forms.js'
+import { asset } from '../lib/asset.js'
 
 const MESES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC']
 
@@ -33,7 +34,7 @@ const HEX_SVG = `
 
 function speakerCard(sp) {
   const media = sp.foto
-    ? `<img src="/assets/speakers/${sp.foto}.jpg" alt="${sp.nombre}" loading="lazy" />`
+    ? `<img src="${asset(`assets/speakers/${sp.foto}.jpg`)}" alt="${sp.nombre}" loading="lazy" />`
     : `<div class="ph" aria-hidden="true">${initials(sp.nombre)}</div>`
   return `
   <figure class="speaker-card">

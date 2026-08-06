@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { asset } from '../lib/asset.js'
 
 // Corporate hero: 2025 auditorium photo with slow Ken Burns + mouse depth
 // parallax. The official Connect lockup lives in the DOM on top. No bloom.
@@ -21,7 +22,7 @@ export class HeroScene {
 
     // --- photo plane (texture per threejs-textures: SRGB + anisotropy)
     const loader = new THREE.TextureLoader()
-    const src = this.isMobile ? '/assets/hero/hero-mobile.jpg' : '/assets/hero/hero-main.jpg'
+    const src = asset(this.isMobile ? 'assets/hero/hero-mobile.jpg' : 'assets/hero/hero-main.jpg')
     this.photoMat = new THREE.MeshBasicMaterial({ color: 0x777788 }) // dark placeholder until load
     this.photo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), this.photoMat)
     this.scene.add(this.photo)
