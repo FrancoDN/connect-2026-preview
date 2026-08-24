@@ -11,35 +11,33 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <meta name="color-scheme" content="dark" />
-    <!-- Critical shell: keeps the first paint dark & composed while the bundle loads -->
+    <meta name="color-scheme" content="light" />
+    <!-- Critical shell: keeps the first paint light & composed while the bundle loads -->
     <style>
-      html { background: #050508; }
+      html { background: #ffffff; }
       body {
         margin: 0;
-        background: #050508;
-        color: #ededf2;
+        background: #ffffff;
+        color: #12151a;
         font-family: "Archivo", system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
         overflow-x: hidden;
       }
       img, canvas { max-width: 100%; display: block; }
       a { color: inherit; text-decoration: none; }
-      .hero { min-height: 100svh; }
+      .hero { min-height: 620px; }
       /* content stays hidden until the real stylesheet applies (it overrides this) */
       .nav, main, footer { opacity: 0; transition: opacity 0.25s ease; }
     </style>
   </head>
   <body>
-    <div class="grain" aria-hidden="true"></div>
-
     <!-- ============================== NAV -->
     <header class="nav" id="nav">
       <a class="nav__brand" href="#hero" aria-label="Billboard Connect">
-        <img class="nav__logo" src="/assets/brand/connect_logo_fondo_neg.svg" alt="Billboard Connect · Buenos Aires" />
+        <img class="nav__logo" src="/assets/brand/connect_logo_blanc.svg" alt="Billboard Connect · Buenos Aires" />
       </a>
       <nav class="nav__links" aria-label="Secciones">
         <a href="#speakers">Speakers</a>
@@ -78,43 +76,36 @@
     <main id="app">
       <!-- ============================== HERO -->
       <section class="hero" id="hero">
-        <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
-        <div class="hero__shade" aria-hidden="true"></div>
+        <div class="hero__text">
+          <p class="hero__meta reveal-hero" id="hero-meta">24 de septiembre 2026 · Buenos Aires</p>
+          <h1 class="hero__title reveal-hero">
+            El punto de encuentro de la <span class="hl">industria musical</span> latinoamericana
+          </h1>
 
-        <div class="hero__content">
-          <div class="hero__text">
-            <h1 class="hero__title reveal-hero">
-              El punto de encuentro de la<br />
-              <span class="grad-text">industria musical</span> latinoamericana
-            </h1>
-            <p class="hero__meta reveal-hero" id="hero-meta">24 de septiembre 2026 · Buenos Aires</p>
-
-            <div class="countdown reveal-hero" id="countdown" aria-label="Cuenta regresiva al evento">
-              <div class="countdown__cell"><b id="cd-d">--</b><span>días</span></div>
-              <div class="countdown__cell"><b id="cd-h">--</b><span>hs</span></div>
-              <div class="countdown__cell"><b id="cd-m">--</b><span>min</span></div>
-              <div class="countdown__cell"><b id="cd-s">--</b><span>seg</span></div>
-            </div>
-
-            <div class="hero__cta reveal-hero">
-              <a class="btn btn--primary" href="#speakers">Ver speakers</a>
-              <a class="btn btn--ghost" href="#marcas">Quiero ser sponsor</a>
-            </div>
+          <div class="countdown reveal-hero" id="countdown" aria-label="Cuenta regresiva al evento">
+            <div class="countdown__cell"><b id="cd-d">--</b><span>días</span></div>
+            <div class="countdown__cell"><b id="cd-h">--</b><span>hs</span></div>
+            <div class="countdown__cell"><b id="cd-m">--</b><span>min</span></div>
+            <div class="countdown__cell"><b id="cd-s">--</b><span>seg</span></div>
           </div>
-          <img
-            class="hero__brand reveal-hero"
-            src="/assets/brand/connect_logo_fondo_neg.svg"
-            alt="Billboard Connect · Buenos Aires"
-          />
+
+          <div class="hero__cta reveal-hero">
+            <a class="btn btn--primary" href="#speakers">Ver speakers</a>
+            <a class="btn btn--ghost" href="#marcas">Quiero ser sponsor</a>
+          </div>
         </div>
-        <div class="hero__scroll" aria-hidden="true">scroll</div>
+        <div class="hero__media" aria-hidden="true">
+          <canvas class="hero__canvas" id="hero-canvas"></canvas>
+          <div class="hero__fade"></div>
+        </div>
       </section>
 
       <!-- ============================== QUÉ ES -->
       <section class="about section" id="about">
         <div class="wrap">
           <p class="eyebrow reveal">El encuentro</p>
-          <h2 class="h2 reveal">¿Qué es <span class="grad-text">Billboard Connect</span>?</h2>
+          <h2 class="h2 reveal">¿Qué es Billboard Connect?</h2>
+          <div class="rule reveal" aria-hidden="true"></div>
           <p class="lead reveal">
             El encuentro profesional de Billboard Argentina que reúne a referentes de la industria musical,
             marcas, plataformas, artistas y ejecutivos para compartir conocimiento, generar vínculos
@@ -128,7 +119,7 @@
       <section class="speakers section" id="speakers">
         <div class="wrap">
           <p class="eyebrow reveal">Speakers 2026</p>
-          <h2 class="h2 reveal">Los protagonistas se anuncian <span class="grad-text">semana a semana</span></h2>
+          <h2 class="h2 reveal">Los protagonistas se anuncian semana a semana</h2>
           <div class="speakers__progress reveal">
             <div class="progressbar"><i id="progress-fill"></i></div>
             <p class="progress-label" id="progress-label">— de — paneles anunciados</p>
@@ -160,7 +151,7 @@
       <section class="edition section" id="edicion2025">
         <div class="wrap">
           <p class="eyebrow reveal">Edición anterior</p>
-          <h2 class="h2 reveal">Así fue <span class="grad-text">Connect 2025</span></h2>
+          <h2 class="h2 reveal">Así fue Connect 2025</h2>
           <div class="stats reveal" id="stats-2025">
             <div class="stat"><b data-count="300" data-prefix="+">0</b><span>Asistentes</span></div>
             <div class="stat"><b>9</b><span>Paneles y workshops</span></div>
@@ -266,7 +257,7 @@
     <footer class="footer">
       <div class="wrap footer__grid">
         <div>
-          <img class="footer__logo" src="/assets/brand/connect_logo_fondo_neg.svg" alt="Billboard Connect · Buenos Aires" />
+          <img class="footer__logo" src="/assets/brand/connect_logo_blanc.svg" alt="Billboard Connect · Buenos Aires" />
           <p class="footer__sub">Summit Buenos Aires · 24 de septiembre 2026</p>
         </div>
         <div class="footer__links">

@@ -51,7 +51,7 @@ export function initHero() {
   // entrada sobria del contenido
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (reduce) {
-    gsap.set('.reveal-hero, .hero__scroll', { opacity: 1, y: 0 })
+    gsap.set('.reveal-hero', { opacity: 1, y: 0 })
   } else {
     gsap.from('.reveal-hero', {
       opacity: 0,
@@ -61,7 +61,6 @@ export function initHero() {
       ease: 'power2.out',
       delay: 0.25,
     })
-    gsap.from('.hero__scroll', { opacity: 0, duration: 0.8, delay: 1.3 })
   }
 
   // nav: fondo al scrollear

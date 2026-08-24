@@ -1,31 +1,40 @@
 :root {
-  /* Surfaces (never pure black) */
-  --bg-deep: #08080d;
-  --bg-base: #050506;
-  --bg-elev: #0d0d14;
+  /* Surfaces — light corporate (mockup "Connect 2026 Corporate") */
+  --bg: #ffffff;
+  --bg-alt: #f5f6f8;
+  --bg-dark: #0e0e14; /* only the 2025 / photo-sphere section */
 
   /* Text */
-  --fg: #ededf2;
-  --fg-muted: #8a8f9a;
+  --fg: #12151a;
+  --fg-soft: #4a5058;
+  --fg-faint: #7a8089;
 
-  /* Signature gradient: magenta -> violet -> cyan */
+  /* Accent */
+  --accent: #6e5bf2;
+  --accent-hover: #5847d6;
+  --accent-soft: #eeecfd;
+
+  /* Brand gradient — micro-details only (header line, title rule, chips) */
   --grad-a: #b537f2;
   --grad-b: #6e5bf2;
   --grad-c: #22b4e8;
   --gradient: linear-gradient(100deg, var(--grad-a), var(--grad-b) 45%, var(--grad-c));
 
-  --border: rgba(255, 255, 255, 0.08);
-  --grain-opacity: 0.14;
+  /* Lines & shadows */
+  --border: #e6e8ec;
+  --border-input: #c6cad2;
+  --border-dashed: #d5d8de;
+  --shadow-card: 0 8px 24px rgba(18, 21, 26, 0.08);
 
   /* Motion */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Type */
-  --font-display: "Anton", system-ui, sans-serif;
   --font-body: "Archivo", system-ui, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, "Courier New", monospace;
 
   /* Layout */
   --maxw: 1200px;
-  --space: clamp(1rem, 2.5vw, 2.25rem);
+  --space: clamp(1rem, 3vw, 2rem);
+  --radius: 12px;
+  --radius-btn: 9px;
 }

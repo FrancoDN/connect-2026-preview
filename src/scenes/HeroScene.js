@@ -13,7 +13,7 @@ export class HeroScene {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace
 
     this.scene = new THREE.Scene()
-    this.scene.background = new THREE.Color('#050508')
+    this.scene.background = new THREE.Color('#edeff3') // matches the light photo panel
     this.camera = new THREE.PerspectiveCamera(45, 1, 0.1, 60)
     this.camera.position.set(0, 0, 10)
 
