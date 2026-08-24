@@ -2,7 +2,7 @@ import { PhotoSphere } from '../scenes/PhotoSphere.js'
 import { reduceMotion } from '../lib/scroll.js'
 import { asset } from '../lib/asset.js'
 
-const COUNT = 28
+const COUNT = 27
 const MOBILE_COUNT = 18
 const sphereUrl = (i) => asset(`assets/sphere/s${i + 1}.jpg`)
 const largeUrl = (i) => asset(`assets/sphere/l${i + 1}.jpg`)
